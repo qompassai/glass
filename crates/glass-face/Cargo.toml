@@ -1,0 +1,51 @@
+# glass-face: the fleet faces for Qompass AI Glass (MCP + A2A + TUI + GUI)
+# over one Rust core. First-party Qompass AI code, Apache-2.0. This
+# crate is deliberately NOT a member of the glass server package: the
+# server (hbbs/hbbr) is upstream-derived; the faces are estate code in
+# the spina/wannier shape — one library, every face a thin shell over
+# the same dispatch.
+[workspace]
+
+[package]
+name = "glass-face"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Fleet faces for Qompass AI Glass: MCP (rmcp, modern era 2026-07-28 only), A2A, ratatui TUI, and a Slint GUI over one capability/status core for the Glass rendezvous+relay server."
+
+[lib]
+name = "glass_face"
+path = "src/lib.rs"
+
+[[bin]]
+name = "glass-face"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# Fleet pin (D-113): one rmcp version across every estate server;
+# bumps are single fleet events. Modern era only (2026-07-28).
+rmcp = { version = "=3.8.0", default-features = false, features = ["server", "transport-io"], optional = true }
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt-multi-thread", "sync", "time"], optional = true }
+ratatui = { version = "0.30", optional = true }
+crossterm = { version = "0.28", optional = true }
+# Slint is the estate's GUI face (1.19.1 of record). The software
+# renderer is chosen deliberately: it renders identically on a phone,
+# a Wayland desktop, and a headless Xvfb proof, and it keeps the build
+# free of the skia/bindgen chain. GPU backends are the capability
+# layer's subject (src/caps.rs), not the widget renderer's.
+slint = { version = "=1.19.1", default-features = false, features = ["std", "backend-winit", "renderer-software", "compat-1-2"], optional = true }
+
+[build-dependencies]
+slint-build = { version = "=1.19.1", optional = true }
+
+[features]
+default = ["mcp", "tui", "gui"]
+mcp = ["dep:rmcp", "dep:tokio"]
+tui = ["dep:ratatui", "dep:crossterm"]
+gui = ["dep:slint", "dep:slint-build"]
+
+[profile.release]
+debug = false
