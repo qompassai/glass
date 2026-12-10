@@ -43,7 +43,7 @@ jobs:
           # Recorded in the CI-set application record (2026-12-09).
           /tmp/actionlint -ignore 'constant expression "false" in condition'
       - name: detect-secrets (against committed baseline)
-        run: |
+        run: | # pragma: allowlist secret
           set -euo pipefail
           python3 -m venv /tmp/detect-secrets-venv
           /tmp/detect-secrets-venv/bin/pip install --quiet detect-secrets==1.5.0
