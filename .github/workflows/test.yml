@@ -1,0 +1,94 @@
+# /qompassai/glass/.github/workflows/test.yml
+# ----------------------------------------------------
+# Copyright (C) 2025 Qompass AI, All rights reserved
+#
+# CI-set note (2026-12-09): actions-rs/toolchain and
+# actions-rs/cargo are archived upstream. Replacing them is a
+# third-party migration decision, not a pin or a version bump
+# a hygiene pass may make silently -- the same documented
+# acceptance recorded for build.yml in .github/zizmor.yml.
+# The per-line zizmor ignores below carry that acceptance for
+# this file. Reported in the CI-set application record.
+name: test
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af # v1 # zizmor: ignore[archived-uses]
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions-rs/cargo@844f36862e911db73fe0815f00a4a2602c279505 # v1 # zizmor: ignore[archived-uses]
+        with:
+          command: check
+
+  test:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af # v1 # zizmor: ignore[archived-uses]
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions-rs/cargo@844f36862e911db73fe0815f00a4a2602c279505 # v1 # zizmor: ignore[archived-uses]
+        with:
+          command: test
+          args: --all
+
+  fmt:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af # v1 # zizmor: ignore[archived-uses]
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+          components: rustfmt
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions-rs/cargo@844f36862e911db73fe0815f00a4a2602c279505 # v1 # zizmor: ignore[archived-uses]
+        with:
+          command: build
+      - uses: actions-rs/cargo@844f36862e911db73fe0815f00a4a2602c279505 # v1 # zizmor: ignore[archived-uses]
+        with:
+          command: fmt
+          args: --all -- --check
+
+  clippy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions-rs/toolchain@16499b5e05bf2e26879000db0c1d13f7e13fa3af # v1 # zizmor: ignore[archived-uses]
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: actions-rs/cargo@844f36862e911db73fe0815f00a4a2602c279505 # v1 # zizmor: ignore[archived-uses]
+        with:
+          command: clippy
+          args: --all -- -D warnings
