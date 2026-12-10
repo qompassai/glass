@@ -1,0 +1,50 @@
+name: ci-hygiene
+
+# Estate CI set (adopted 2026-12-09): zizmor + actionlint +
+# detect-secrets over this repo's own Actions surface. Local gates
+# remain the estate's build/test authority; this workflow only
+# lints the workflow files themselves and scans for secrets.
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - ".github/zizmor.yml"
+      - ".secrets.baseline"
+  push:
+    paths:
+      - ".github/workflows/**"
+      - ".github/zizmor.yml"
+      - ".secrets.baseline"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: zizmor (workflow security lint)
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+      - name: actionlint (pinned 1.7.12, checksum-verified)
+        run: |
+          set -euo pipefail
+          curl -sSfL -o /tmp/actionlint.tar.gz https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp actionlint
+          # -ignore covers exactly one documented class: build.yml
+          # carries two steps disabled by design with `if: false`;
+          # actionlint's advice (remove the if:) would enable them.
+          # Recorded in the CI-set application record (2026-12-09).
+          /tmp/actionlint -ignore 'constant expression "false" in condition'
+      - name: detect-secrets (against committed baseline)
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/detect-secrets-venv
+          /tmp/detect-secrets-venv/bin/pip install --quiet detect-secrets==1.5.0
+          git ls-files -z | xargs -0 /tmp/detect-secrets-venv/bin/detect-secrets-hook --baseline .secrets.baseline

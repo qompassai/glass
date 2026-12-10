@@ -1,0 +1,23 @@
+# zizmor configuration — estate CI set (2026-12-09).
+# Documented acceptances only; everything not listed here is enforced.
+rules:
+  archived-uses:
+    ignore:
+      # build.yml: actions-rs/toolchain and actions-rs/cargo
+      # are archived upstream. Replacing them is a third-party
+      # migration decision (a different toolchain mechanism), not a
+      # pin or a version bump a hygiene pass may make silently.
+      # Reported in the CI-set application record (2026-12-09).
+      - build.yml
+  superfluous-actions:
+    ignore:
+      # build.yml: softprops/action-gh-release is this repo's
+      # release mechanism of record; zizmor's gh-CLI alternative
+      # would change the release path. Retained deliberately.
+      - build.yml
+  cache-poisoning:
+    ignore:
+      # build.yml: the flagged cache sits in a self-hosted build
+      # job; the poisoning cure is a build-pipeline policy call,
+      # reported in the CI-set application record (2026-12-09).
+      - build.yml
