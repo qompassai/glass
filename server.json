@@ -9,7 +9,6 @@
       },
       "ai.qompass/identity": {
         "contact": "mailto:map@qompass.ai",
-        "githubMaintainer": "https://github.com/PhaedrusFlow",
         "githubOrganization": "https://github.com/qompassai",
         "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
         "orcid": "https://orcid.org/0000-0002-0302-4812",
