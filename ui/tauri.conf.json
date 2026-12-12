@@ -1,9 +1,9 @@
 {
   "build": {
-    "beforeBuildCommand": "npm run build",
-    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "cd leptos && trunk build --release",
+    "beforeDevCommand": "cd leptos && trunk serve",
     "devPath": "http://127.0.0.1:5177/",
-    "distDir": "html/dist",
+    "distDir": "leptos/dist",
     "withGlobalTauri": true
   },
   "package": {

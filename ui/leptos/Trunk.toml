@@ -1,0 +1,11 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+# Dev serving replaces the old vite dev server one-for-one: same
+# loopback bind, same port the Tauri devPath points at, strict in
+# effect (Trunk fails the serve if the port is taken).
+[serve]
+address = "127.0.0.1"
+port = 5177
+open = false
