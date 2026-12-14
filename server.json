@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "ai.qompass/generated-from": {
+        "generator": "glass-face card (in-tree generator, from live tools/list)",
+        "protocolEra": "2026-07-28",
+        "sourceCommit": "baad13980ba0b047d80fcfdaab9e90dddc02dce6"
+      },
+      "ai.qompass/identity": {
+        "contact": "mailto:map@qompass.ai",
+        "githubMaintainer": "https://github.com/PhaedrusFlow",
+        "githubOrganization": "https://github.com/qompassai",
+        "mcpCatalog": "https://qompass.ai/solutions/mcp-servers/",
+        "orcid": "https://orcid.org/0000-0002-0302-4812",
+        "publisher": "Qompass AI"
+      }
+    }
+  },
+  "description": "Fleet faces for Qompass AI Glass (the hbbs/hbbr rendezvous + relay server): MCP (modern era only, 2026-07-28), A2A, TUI and GUI over one observation core — server status, doctor probes, and a runtime render/compute capability report with the per-platform backend matrix.",
+  "name": "ai.qompass/glass-face",
+  "packages": [
+    {
+      "identifier": "glass-face",
+      "registryType": "cargo",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "0.1.0"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/qompassai/glass"
+  },
+  "title": "Glass Face",
+  "version": "0.1.0",
+  "websiteUrl": "https://qompass.ai/solutions/mcp-servers/"
+}

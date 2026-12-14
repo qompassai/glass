@@ -1,0 +1,108 @@
+// Glass Face GUI: one window over the same operations the MCP, A2A,
+// TUI, and CLI faces serve. Full colour: capability rows carry a
+// state colour (green = detected, grey = absent) and the serving
+// verdict is coloured by state. Slint's software renderer draws this
+// identically on Wayland, Windows, and a phone.
+export struct CapRow {
+    name: string,
+    state: string,
+    detail: string,
+    color: color,
+}
+
+export component MainWindow inherits Window {
+    title: "Glass Face — Qompass AI Glass";
+    width: 920px;
+    height: 580px;
+    background: #101418;
+
+    in property <string> platform-line: "platform: —";
+    in property <string> serving-line: "Glass pair: —";
+    in property <color> serving-color: #c9d1d9;
+    in property <[CapRow]> caps: [];
+    in property <string> matrix-line: "";
+
+    VerticalLayout {
+        padding: 18px;
+        spacing: 10px;
+
+        Text {
+            text: "Qompass AI Glass — Face";
+            font-size: 22px;
+            font-weight: 800;
+            color: #e6edf3;
+        }
+        Text {
+            text: root.platform-line;
+            font-size: 13px;
+            color: #8b98a5;
+        }
+        Text {
+            text: root.serving-line;
+            font-size: 15px;
+            font-weight: 700;
+            color: root.serving-color;
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #2b333b;
+        }
+
+        Text {
+            text: "Render / compute capabilities (runtime detection)";
+            font-size: 14px;
+            font-weight: 700;
+            color: #e6edf3;
+        }
+
+        VerticalLayout {
+            spacing: 4px;
+            for cap in root.caps: HorizontalLayout {
+                spacing: 8px;
+                Rectangle {
+                    width: 10px;
+                    height: 10px;
+                    border-radius: 5px;
+                    background: cap.color;
+                }
+                Text {
+                    text: cap.name;
+                    width: 110px;
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: #e6edf3;
+                }
+                Text {
+                    text: cap.state;
+                    width: 90px;
+                    font-size: 13px;
+                    color: cap.color;
+                }
+                Text {
+                    text: cap.detail;
+                    font-size: 12px;
+                    color: #8b98a5;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #2b333b;
+        }
+
+        Text {
+            text: "Per-platform backend preference";
+            font-size: 14px;
+            font-weight: 700;
+            color: #e6edf3;
+        }
+        Text {
+            text: root.matrix-line;
+            font-size: 12px;
+            color: #8b98a5;
+            wrap: word-wrap;
+        }
+    }
+}

@@ -1,0 +1,82 @@
+{
+  "capabilities": {
+    "extensions": [
+      {
+        "description": "Glass Face's primary face is an MCP server over stdio (modern era only). The params carry the invocation facts a client-config generator needs to wire the server from the card alone. Glass Face also speaks A2A: the JSON-RPC interface accepts message/send tasks whose data part names an MCP tool ({tool, arguments}); the same operations back both faces.",
+        "params": {
+          "generatedFrom": {
+            "generator": "glass-face card (in-tree generator, from live tools/list)",
+            "protocolEra": "2026-07-28",
+            "sourceCommit": "baad13980ba0b047d80fcfdaab9e90dddc02dce6"
+          },
+          "implementation": "mcp",
+          "interface": "mcp",
+          "invocation": {
+            "args": [
+              "mcp"
+            ],
+            "command": "glass-face",
+            "protocolEra": "2026-07-28",
+            "transport": "stdio"
+          },
+          "registryName": "ai.qompass/glass-face"
+        },
+        "required": false,
+        "uri": "https://qompass.ai/extensions/mcp-interface/v1"
+      }
+    ],
+    "pushNotifications": false,
+    "streaming": false
+  },
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "description": "Fleet faces for Qompass AI Glass, the self-hosted rendezvous (hbbs) and relay (hbbr) server for remote-desktop clients. Glass Face observes a Glass pair — status, doctor probes, public-key fingerprint — and reports the host's render/compute capabilities with the per-platform backend matrix (Vulkan / OpenGL / OpenCL / CUDA / OpenVINO by capability detection). It speaks MCP over stdio (modern era only, 2026-07-28) and A2A over HTTP JSON-RPC; the same operations back both faces.",
+  "documentationUrl": "https://github.com/qompassai/glass",
+  "name": "Glass Face",
+  "provider": {
+    "organization": "Qompass AI",
+    "url": "https://qompass.ai"
+  },
+  "skills": [
+    {
+      "description": "Status and doctor probes of a Glass pair plus host render/compute capability reporting (glass_about, glass_server_status, glass_doctor, glass_capabilities, glass_paths).",
+      "id": "glass-observation",
+      "name": "Glass observation",
+      "tags": [
+        "glass",
+        "remote-desktop",
+        "rendezvous",
+        "relay",
+        "capabilities"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "description": "What glass-face is: version, faces, protocol era, registry identity.",
+      "name": "glass_about"
+    },
+    {
+      "description": "Runtime render/compute capability report for this host plus the per-platform backend matrix.",
+      "name": "glass_capabilities"
+    },
+    {
+      "description": "Probe a Glass pair (hbbs 21115/21116, hbbr 21117) and report working-directory facts.",
+      "name": "glass_server_status"
+    },
+    {
+      "description": "The XDG path-class resolution (runtime/config/data/cache) for this platform: per-user by default, rootfull system dirs only under the opt-in.",
+      "name": "glass_paths"
+    },
+    {
+      "description": "Port-by-port diagnosis of a Glass pair, in the shape of glass-utils doctor.",
+      "name": "glass_doctor"
+    }
+  ],
+  "url": "http://127.0.0.1:8734/",
+  "version": "0.1.0"
+}
