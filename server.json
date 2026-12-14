@@ -7,6 +7,9 @@
         "protocolEra": "2026-07-28",
         "sourceCommit": "baad13980ba0b047d80fcfdaab9e90dddc02dce6"
       },
+      "ai.qompass/glass-face": {
+        "agentCard": ".well-known/agent-card.json"
+      },
       "ai.qompass/identity": {
         "contact": "mailto:map@qompass.ai",
         "githubOrganization": "https://github.com/qompassai",

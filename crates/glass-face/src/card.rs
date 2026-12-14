@@ -31,6 +31,9 @@ pub fn server_json() -> Value {
         "_meta": {
             "io.modelcontextprotocol.registry/publisher-provided": {
                 "ai.qompass/generated-from": generated_from(),
+                "ai.qompass/glass-face": {
+                    "agentCard": ".well-known/agent-card.json"
+                },
                 "ai.qompass/identity": {
                     "publisher": "Qompass AI",
                     "contact": "mailto:map@qompass.ai",
