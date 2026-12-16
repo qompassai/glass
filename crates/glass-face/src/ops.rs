@@ -98,9 +98,11 @@ pub fn tool_names() -> Vec<&'static str> {
 }
 
 fn opt_host(args: &Value) -> Result<Target, ToolError> {
+    let file_host = crate::config::load().default_host;
     let host = args
         .get("host")
         .and_then(Value::as_str)
+        .or(file_host.as_deref())
         .unwrap_or("127.0.0.1");
     Target::new(host).map_err(ToolError::arg)
 }
@@ -108,7 +110,10 @@ fn opt_host(args: &Value) -> Result<Target, ToolError> {
 fn opt_workdir(args: &Value) -> PathBuf {
     match args.get("workdir").and_then(Value::as_str) {
         Some(dir) => PathBuf::from(dir),
-        None => std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")),
+        None => match crate::config::load().default_workdir {
+            Some(dir) => PathBuf::from(dir),
+            None => std::env::current_dir().unwrap_or_else(|_| PathBuf::from(".")),
+        },
     }
 }
 

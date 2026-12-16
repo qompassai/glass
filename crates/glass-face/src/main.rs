@@ -118,7 +118,7 @@ fn main() -> ExitCode {
             }
         }
         "a2a" => {
-            let bind = flag(rest, "--bind").unwrap_or_else(|| a2a::DEFAULT_BIND.to_string());
+            let bind = flag(rest, "--bind").or_else(|| glass_face::config::load().a2a_bind).unwrap_or_else(|| a2a::DEFAULT_BIND.to_string());
             match a2a::serve(&bind) {
                 Ok(()) => 0,
                 Err(e) => {
