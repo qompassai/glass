@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "glass": {
+      "command": "/opt/glass/bin/glass-face.bak-20261215-xdg",
+      "args": [
+        "serve"
+      ]
+    }
+  }
+}
