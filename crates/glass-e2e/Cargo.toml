@@ -1,0 +1,36 @@
+# glass-e2e: black-box end-to-end verification harness for Qompass AI
+# Glass. First-party Qompass AI code, dual-licensed under the
+# AGPL-3.0 or Apache-2.0, at your option. See LICENSE-AGPL and
+# LICENSE-APACHE at the repository root, and LICENSE-DUAL for the
+# scope of the dual license.
+#
+# This crate is deliberately NOT a member of the glass server
+# workspace (same precedent as crates/glass-face): the server is
+# upstream-derived; the harness is estate verification tooling that
+# must be able to build and run against the server from outside it.
+
+[workspace]
+
+[package]
+name = "glass-e2e"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only OR Apache-2.0"
+description = "Black-box end-to-end verification harness for Glass: stands up a live hbbs+hbbr session with real endpoints and asserts decoded frames, an audio tone, an input round-trip, and frame cadence."
+
+[[bin]]
+name = "glass-e2e"
+path = "src/main.rs"
+
+[[bin]]
+name = "glass-e2e-fixture"
+path = "src/bin/glass-e2e-fixture.rs"
+
+[dependencies]
+# Pure-Rust X11 protocol client; used only by the fixture app (the
+# known screen / known input sink on the host display). No system
+# libraries required, which keeps the harness seat self-contained.
+x11rb = { version = "0.13", default-features = false }
+
+[profile.release]
+debug = false
