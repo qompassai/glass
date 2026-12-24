@@ -1,33 +1,61 @@
 {
-  "title": "glass",
-  "description": "Qompass AI Glass: Your secure remote portal",
-  "license": "Apache-2.0",
-  "language": "eng",
-  "upload_type": "software",
   "access_right": "open",
-  "version": "v2026-09-10-2-gad2e911",
-  "publication_date": "2026-09-29",
-  "creators": [
+  "communities": [
+    {
+      "identifier": "qompassai"
+    }
+  ],
+  "contributors": [
     {
       "name": "Porter, Matthew A.",
+      "orcid": "https://orcid.org/0000-0002-0302-4812",
+      "type": "Author"
+    },
+    {
+      "name": "Qompass AI",
+      "type": "Sponsor"
+    }
+  ],
+  "creators": [
+    {
       "affiliation": "Qompass AI",
+      "name": "Porter, Matthew A.",
       "orcid": "0000-0002-0302-4812",
       "type": "Author"
     }
   ],
-  "keywords": ["AI","Education","Healthcare","Post-Quantum Cryptography","Quantum","performance","rust","systems programming"],
-  "related_identifiers": [
-    { "identifier": "https://github.com/qompassai/glass", "relation": "isSupplementTo", "resource_type": "software" },
-    { "identifier": "https://github.com/qompassai/glass/releases/tag/v2026-09-29", "relation": "isIdenticalTo", "resource_type": "software" },
-    { "identifier": "https://orcid.org/0000-0002-0302-4812", "relation": "isAuthorOf", "resource_type": "person" },
-    { "identifier": "https://github.com/qompassai/glass/actions", "relation": "isCompiledBy", "resource_type": "workflow" },
-    { "identifier": "https://loop.frontiersin.org/people/2230223", "relation": "isAuthorOf", "resource_type": "person" },
-    { "identifier": "https://www.webofscience.com/wos/author/HNQ-0292-2023", "relation": "isIdenticalTo", "resource_type": "person" },
-    { "identifier": "https://www.scopus.com/authid/detail.uri?authorId=57385910700", "relation": "isIdenticalTo", "resource_type": "person" }
+  "description": "Qompass AI Glass: Your secure remote portal",
+  "keywords": [
+    "AI",
+    "Education",
+    "Healthcare",
+    "Post-Quantum Cryptography",
+    "Quantum",
+    "performance",
+    "rust",
+    "systems programming"
   ],
-  "communities": [ { "identifier": "qompassai" } ],
-  "contributors": [
-    { "name": "Porter, Matthew A.", "orcid": "https://orcid.org/0000-0002-0302-4812", "type": "Author" },
-    { "name": "Qompass AI", "type": "Sponsor" }
-  ]
+  "language": "eng",
+  "license": "Apache-2.0",
+  "publication_date": "2026-09-29",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/qompassai/glass",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/qompassai/glass/releases/tag/v2026-09-29",
+      "relation": "isIdenticalTo",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/qompassai/glass/actions",
+      "relation": "isCompiledBy",
+      "resource_type": "workflow"
+    }
+  ],
+  "title": "glass",
+  "upload_type": "software",
+  "version": "v2026-09-10-2-gad2e911"
 }
