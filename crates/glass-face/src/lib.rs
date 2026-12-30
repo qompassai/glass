@@ -16,8 +16,9 @@
 
 pub mod a2a;
 pub mod caps;
-pub mod config;
 pub mod card;
+pub mod config;
+pub mod drive_client;
 pub mod ops;
 pub mod paths;
 pub mod status;
