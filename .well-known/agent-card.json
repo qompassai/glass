@@ -19,7 +19,14 @@
             "protocolEra": "2026-07-28",
             "transport": "stdio"
           },
-          "registryName": "ai.qompass/glass-face"
+          "registryName": "ai.qompass/glass-face",
+          "tools": [
+            "glass_about",
+            "glass_capabilities",
+            "glass_doctor",
+            "glass_paths",
+            "glass_server_status"
+          ]
         },
         "required": false,
         "uri": "https://qompass.ai/extensions/mcp-interface/v1"
