@@ -15,3 +15,8 @@ scoped to this repo.
 - **The slot ships empty by design.** The discovery path exists
   from birth, so the first repo-scoped skill lands where every
   tool already looks - no retrofit, no second home.
+
+Canonical home (Owner ruling, 2027-01-01): this slot is the
+single hand-edited home for this repo's skills — author and
+edit skills here. `.claude/skills/` is a generated copy of
+this tree, kept byte-exact by gunsmith's `slotsync`.
